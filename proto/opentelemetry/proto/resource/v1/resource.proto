@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package opentelemetry.proto.resource.v1;
+
+import "opentelemetry/proto/common/v1/common.proto";
+
+option java_multiple_files = true;
+option java_package = "io.opentelemetry.proto.resource.v1";
+option java_outer_classname = "ResourceProto";
+option go_package = "go.opentelemetry.io/proto/otlp/resource/v1";
+
+// Resource information.
+message Resource {
+  // Set of attributes that describe the resource.
+  // Attribute keys MUST be unique (it is not allowed to have more than one
+  // attribute with the same key).
+  repeated opentelemetry.proto.common.v1.KeyValue attributes = 1;
+
+  // dropped_attributes_count is the number of dropped attributes. If the value is 0,
+  // then no attributes were dropped.
+  uint32 dropped_attributes_count = 2;
+
+  // Set of entity ids for the resource.
+  // Entity ids are used to identify the resource entity.
+  // The entity_ids are filled by entity identification process.
+  // The keys MUST be unique.
+  // The semantics of entity_ids are defined by OpenTelemetry Entities specification.
+  // Note: The configuration of entity ids is experimental and can be changed in future.
+  map<string, string> entity_refs = 3;
+}

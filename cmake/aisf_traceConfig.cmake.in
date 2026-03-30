@@ -1,0 +1,11 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(Threads REQUIRED)
+
+if(NOT TARGET aisf_trace::aisf_trace)
+    include("${CMAKE_CURRENT_LIST_DIR}/aisf_traceTargets.cmake")
+endif()
+
+check_required_components(aisf_trace)
